@@ -1,0 +1,6 @@
+.DS_Store
+.gems/
+tmp/
+log/
+vendor/bundle/
+data/

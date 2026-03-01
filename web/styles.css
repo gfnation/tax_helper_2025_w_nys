@@ -1,0 +1,271 @@
+:root {
+  --ink: #12222f;
+  --ink-soft: #3b5564;
+  --bg: #f4f8f3;
+  --card: #ffffff;
+  --line: #d7e1d8;
+  --mint: #1d936a;
+  --amber: #c17a00;
+  --danger: #a73d3d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: "Avenir Next", "Trebuchet MS", sans-serif;
+  background: radial-gradient(circle at 10% 15%, #d7efe2 0, #f4f8f3 45%),
+    linear-gradient(140deg, #edf5ee 0, #f8f6f1 60%, #ebf3f9 100%);
+}
+
+.bg-shape {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 100%;
+  opacity: 0.35;
+  z-index: -1;
+}
+
+.bg-shape-a {
+  width: 420px;
+  height: 420px;
+  right: -140px;
+  top: -120px;
+  background: #9fd2be;
+}
+
+.bg-shape-b {
+  width: 340px;
+  height: 340px;
+  left: -120px;
+  bottom: -130px;
+  background: #b9d0e0;
+}
+
+.shell {
+  width: min(1080px, 92vw);
+  margin: 24px auto 72px;
+  display: grid;
+  gap: 16px;
+}
+
+.hero {
+  background: linear-gradient(115deg, #113147, #164d4c);
+  color: #ecf9ff;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.hero h1 {
+  margin: 8px 0 10px;
+  font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+  line-height: 1.1;
+}
+
+.eyebrow {
+  margin: 0;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.76rem;
+}
+
+.subtle {
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.hero .subtle {
+  color: #cbdfec;
+}
+
+.small {
+  font-size: 0.9rem;
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.grid-two {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.stack {
+  display: grid;
+  gap: 10px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.95rem;
+}
+
+input,
+select,
+button {
+  font: inherit;
+}
+
+input[type="number"],
+select,
+input[type="file"] {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+  background: #fff;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  background: var(--mint);
+  color: white;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+
+.tiny {
+  padding: 6px 8px;
+  font-size: 0.8rem;
+}
+
+.mini-input {
+  width: 120px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.ghost {
+  background: #dcebe3;
+  color: #103f35;
+}
+
+.secondary {
+  background: var(--ink-soft);
+  color: white;
+}
+
+.danger {
+  background: var(--danger);
+  color: white;
+}
+
+.mono {
+  font-family: Menlo, Monaco, "Courier New", monospace;
+  font-size: 0.9rem;
+}
+
+.row-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  padding: 9px 6px;
+  font-size: 0.9rem;
+}
+
+th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #42606d;
+}
+
+.card-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  margin-top: 12px;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  background: #fbfdfb;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 16px rgba(20, 48, 47, 0.08);
+}
+
+.highlight {
+  border: 2px solid var(--mint);
+  background: #f0f7f4;
+}
+
+.card h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.money {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.chip {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+}
+
+.ok {
+  background: #dbf3e6;
+  color: #175741;
+}
+
+.warn {
+  background: #ffeec8;
+  color: #7a5100;
+}
+
+.err {
+  background: #f8d7d7;
+  color: #7e2c2c;
+}
+
+.notice {
+  border-radius: 10px;
+  border: 1px solid #ebc8c8;
+  background: #fff1f1;
+  padding: 10px;
+  margin-top: 8px;
+  color: #7e2c2c;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .grid-two {
+    grid-template-columns: 1fr;
+  }
+}

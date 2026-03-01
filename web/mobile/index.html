@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>Tax Helper Mobile</title>
+    <link rel="stylesheet" href="../styles.css" />
+    <style>
+        body {
+            padding: 20px;
+            text-align: center;
+            background: #f4f8f3;
+        }
+
+        .camera-area {
+            margin: 40px 0;
+            padding: 40px 20px;
+            border: 2px dashed var(--mint);
+            border-radius: 20px;
+            background: white;
+        }
+
+        #status {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .preview {
+            max-width: 100%;
+            margin-top: 20px;
+            display: none;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="hero" style="padding: 15px; margin-bottom: 20px;">
+        <p class="eyebrow" id="doc-type-eyebrow">Mobile Companion</p>
+        <h2 style="color: white; margin: 0;" id="mobile-title">Upload Document</h2>
+    </header>
+
+    <div class="camera-area stack">
+        <p id="instruction">Tap to take a photo of your document</p>
+        <input type="file" id="camera-input" accept="image/*" capture="camera" style="display: none;" />
+        <button id="capture-btn" class="ghost" style="padding: 20px; font-size: 1.2rem;">📸 Take Photo</button>
+
+        <img id="image-preview" class="preview" />
+
+        <button id="upload-btn" class="hidden" style="margin-top: 20px;">📤 Send to Desktop</button>
+    </div>
+
+    <p id="status" class="subtle"></p>
+
+    <div id="info" class="subtle small" style="margin-top: 40px;">
+        Household: <span id="hh-id">...</span><br>
+        Year: <span id="year-id">...</span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

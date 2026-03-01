@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tax Helper UI</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+
+<body>
+  <div class="bg-shape bg-shape-a"></div>
+  <div class="bg-shape bg-shape-b"></div>
+  <main class="shell">
+    <header class="hero">
+      <p class="eyebrow">Federal + NYS Workflow</p>
+      <h1>Upload once, verify by section, file with confidence.</h1>
+      <p class="subtle">Tax Year 2025 • New York State Specific</p>
+      <button id="start-interview-btn" style="margin-top: 10px; background: #fff; color: var(--ink);">✨ Start Tax
+        Interview</button>
+    </header>
+
+    <section class="panel grid-two">
+      <div>
+        <h2>1. Filing Profile</h2>
+        <form id="household-form" class="stack">
+          <label>Tax Year <input type="number" id="tax-year" value="2025" min="2000" max="2100" /></label>
+          <label>Filing Status
+            <select id="filing-status">
+              <option value="married_filing_jointly">Married Filing Jointly</option>
+            </select>
+          </label>
+          <label><input type="checkbox" id="ny-resident" checked /> Full-year NY resident</label>
+          <label><input type="checkbox" id="nyc-resident" /> NYC resident</label>
+          <button type="submit">Create Household</button>
+        </form>
+        <form id="resume-form" class="stack"
+          style="margin-top: 16px; border-top: 1px solid var(--border); padding-top: 16px;">
+          <label>Or Resume Session:
+            <input type="text" id="resume-household-id" placeholder="hh_..." required />
+          </label>
+          <button type="submit" class="secondary ghost">Resume</button>
+        </form>
+        <p class="mono" style="margin-top: 16px;">Household ID: <span id="household-id">not set</span></p>
+      </div>
+
+      <div>
+        <h2>2. Key Documents</h2>
+        <p class="subtle small" style="margin-bottom: 12px;">Select a form type to upload from desktop or capture with
+          your phone.</p>
+        <div class="stack" id="key-docs-list">
+          <!-- W-2 -->
+          <div class="row-between doc-row">
+            <span><strong>W-2</strong> Wages</span>
+            <div class="row-between" style="gap: 8px;">
+              <label class="button-label ghost small">💻 Desktop<input type="file" class="hidden-file" data-type="w2"
+                  accept=".pdf,.png,.jpg,.jpeg,.zip" /></label>
+              <button class="tiny ghost tertiary mobile-trigger" data-type="w2">📸 Mobile</button>
+            </div>
+          </div>
+          <!-- 1099-INT -->
+          <div class="row-between doc-row">
+            <span><strong>1099-INT</strong> Interest</span>
+            <div class="row-between" style="gap: 8px;">
+              <label class="button-label ghost small">💻 Desktop<input type="file" class="hidden-file"
+                  data-type="1099int" accept=".pdf,.png,.jpg,.jpeg,.zip" /></label>
+              <button class="tiny ghost tertiary mobile-trigger" data-type="1099int">📸 Mobile</button>
+            </div>
+          </div>
+          <!-- 1099-DIV -->
+          <div class="row-between doc-row">
+            <span><strong>1099-DIV</strong> Dividends</span>
+            <div class="row-between" style="gap: 8px;">
+              <label class="button-label ghost small">💻 Desktop<input type="file" class="hidden-file"
+                  data-type="1099div" accept=".pdf,.png,.jpg,.jpeg,.zip" /></label>
+              <button class="tiny ghost tertiary mobile-trigger" data-type="1099div">📸 Mobile</button>
+            </div>
+          </div>
+          <!-- 1099-B -->
+          <div class="row-between doc-row">
+            <span><strong>1099-B</strong> Brokerage</span>
+            <div class="row-between" style="gap: 8px;">
+              <label class="button-label ghost small">💻 Desktop<input type="file" class="hidden-file" data-type="1099b"
+                  accept=".pdf,.png,.jpg,.jpeg,.zip" /></label>
+              <button class="tiny ghost tertiary mobile-trigger" data-type="1099b">📸 Mobile</button>
+            </div>
+          </div>
+          <!-- 1098 -->
+          <div class="row-between doc-row">
+            <span><strong>1098</strong> Mortgage/SALT</span>
+            <div class="row-between" style="gap: 8px;">
+              <label class="button-label ghost small">💻 Desktop<input type="file" class="hidden-file" data-type="1098"
+                  accept=".pdf,.png,.jpg,.jpeg,.zip" /></label>
+              <button class="tiny ghost tertiary mobile-trigger" data-type="1098">📸 Mobile</button>
+            </div>
+          </div>
+          <!-- 1098-T -->
+          <div class="row-between doc-row">
+            <span><strong>1098-T</strong> Tuition</span>
+            <div class="row-between" style="gap: 8px;">
+              <label class="button-label ghost small">💻 Desktop<input type="file" class="hidden-file" data-type="1098t"
+                  accept=".pdf,.png,.jpg,.jpeg,.zip" /></label>
+              <button class="tiny ghost tertiary mobile-trigger" data-type="1098t">📸 Mobile</button>
+            </div>
+          </div>
+          <!-- 1095-C -->
+          <div class="row-between doc-row">
+            <span><strong>1095-C</strong> Health Coverage</span>
+            <div class="row-between" style="gap: 8px;">
+              <label class="button-label ghost small">💻 Desktop<input type="file" class="hidden-file" data-type="1095c"
+                  accept=".pdf,.png,.jpg,.jpeg,.zip" /></label>
+              <button class="tiny ghost tertiary mobile-trigger" data-type="1095c">📸 Mobile</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <dialog id="qr-modal"
+        style="padding: 0; border: none; border-radius: 16px; background: transparent; margin: auto;">
+        <div class="panel stack" style="width: 320px; border: 2px solid var(--mint);">
+          <h3 id="qr-title">Scan with Phone</h3>
+          <p class="subtle small">Use your phone's camera to take a photo of your document.</p>
+          <div id="qrcode" style="display: flex; justify-content: center; margin: 20px 0;"></div>
+          <button id="close-qr-btn" type="button">Close</button>
+        </div>
+      </dialog>
+
+      <dialog id="review-modal"
+        style="padding: 0; border: none; border-radius: 16px; background: transparent; margin: auto;">
+        <div class="panel stack" style="width: 900px; max-width: 95vw; border: 2px solid var(--accent);">
+          <h2 id="review-title">Review Document</h2>
+          <div class="grid-two" style="gap: 20px; align-items: start;">
+            <!-- Left: Image Preview -->
+            <div id="review-preview-container" class="card"
+              style="padding: 0; overflow: hidden; background: #f9f9f9; height: 60vh; display: flex; align-items: center; justify-content: center;">
+              <img id="review-preview-img"
+                style="max-width: 100%; max-height: 100%; object-fit: contain; display: none;" />
+              <iframe id="review-preview-pdf" style="width: 100%; height: 100%; border: none; display: none;"></iframe>
+              <div id="review-preview-placeholder" class="subtle small">Loading preview...</div>
+            </div>
+            <!-- Right: Form Fields -->
+            <div id="review-fields" class="stack" style="max-height: 60vh; overflow-y: auto; padding-right: 10px;">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+          <div class="row-between" style="margin-top: 20px;">
+            <button id="cancel-review-btn" class="ghost">Cancel</button>
+            <button id="save-review-btn">Save Correction</button>
+          </div>
+        </div>
+      </dialog>
+
+      <dialog id="questionnaire-modal"
+        style="padding: 0; border: none; border-radius: 16px; background: transparent; margin: auto;">
+        <div class="panel stack" style="width: 500px; border: 2px solid var(--mint);">
+          <div class="row-between">
+            <h2 id="q-title">Tax Interview</h2>
+            <span id="q-progress" class="small subtle">1 / 10</span>
+          </div>
+          <div id="q-content" style="min-height: 150px; margin: 20px 0;">
+            <!-- Current Question -->
+          </div>
+          <div class="row-between">
+            <button id="q-prev-btn" class="ghost">Back</button>
+            <button id="q-next-btn">Next</button>
+          </div>
+        </div>
+      </dialog>
+
+      <style>
+        .doc-row {
+          padding: 8px;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .button-label {
+          cursor: pointer;
+          display: inline-block;
+          padding: 6px 10px;
+          border-radius: 8px;
+          background: var(--mint);
+          color: white;
+          font-size: 0.8rem;
+        }
+
+        .button-label.ghost {
+          background: #dcebe3;
+          color: #103f35;
+        }
+
+        .tertiary {
+          background: #eef2f9;
+          color: #3b5564;
+        }
+
+        .hidden-file {
+          display: none;
+        }
+
+        dialog::backdrop {
+          background: rgba(0, 0, 0, 0.5);
+          backdrop-filter: blur(4px);
+        }
+      </style>
+      <hr />
+      <h3>Manual Tax Input</h3>
+      <form id="manual-fact-form" class="stack">
+        <label>Field
+          <select id="manual-fact-key">
+            <option value="federal_adjustments">Federal Adjustments</option>
+            <option value="federal_itemized_deductions">Federal Itemized Deductions</option>
+            <option value="federal_other_nonrefundable_credits">Federal Other Nonrefundable Credits</option>
+            <option value="federal_other_refundable_credits">Federal Other Refundable Credits</option>
+            <option value="nys_itemized_deductions">NYS Itemized Deductions</option>
+            <option value="nys_other_nonrefundable_credits">NYS Other Nonrefundable Credits</option>
+            <option value="nys_other_refundable_credits">NYS Other Refundable Credits</option>
+            <option value="schedule_a_mortgage_interest">Mortgage Interest</option>
+            <option value="schedule_a_salt">State and Local Taxes (SALT)</option>
+            <option value="nys_college_tuition_paid">College Tuition Paid (NYS)</option>
+            <option value="federal_child_care_expenses">Child Care Expenses</option>
+          </select>
+        </label>
+        <label>Amount (USD) <input type="number" id="manual-fact-value" step="0.01" value="0.00" /></label>
+        <button type="submit">Add Manual Input</button>
+      </form>
+      <p class="subtle small">
+        Prototype parser reads hints from filenames.
+        Example: <span class="mono">w2_fw100000_ffed11000_nyw100000_nyf5000.pdf</span>
+      </p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>3. Processing Queue</h2>
+      <table id="docs-table">
+        <thead>
+          <tr>
+            <th>Document</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Confidence</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <div class="row-between">
+        <h2>4. Summary</h2>
+        <button id="refresh-btn" class="ghost">Refresh</button>
+      </div>
+      <div id="blockers" class="notice hidden"></div>
+      <div id="refund-summary" class="card-grid"></div>
+      <div id="summary-cards" class="card-grid"></div>
+    </section>
+
+    <section class="panel">
+      <h2>5. Section Breakdown</h2>
+      <p class="subtle small">Click a summary card to review every imported line and source.</p>
+      <div id="breakdown-title" class="mono">No section selected</div>
+      <div id="explain-box" class="notice hidden"></div>
+      <table id="breakdown-table">
+        <thead>
+          <tr>
+            <th>Line Item</th>
+            <th>Value</th>
+            <th>Source Doc</th>
+            <th>Doc Type</th>
+            <th>Confidence</th>
+            <th>Explain</th>
+            <th>Edit</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>6. Audit Trail</h2>
+      <table id="audit-table">
+        <thead>
+          <tr>
+            <th>Time (UTC)</th>
+            <th>Type</th>
+            <th>Message</th>
+            <th>Before</th>
+            <th>After</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+  <script src="/questionnaire.js"></script>
+  <datalist id="w2-box14-codes">
+    <option value="NY PFL">
+    <option value="NY SDI">
+    <option value="Medical">
+    <option value="Dental">
+    <option value="Vision">
+    <option value="Charity">
+    <option value="Union Dues">
+    <option value="Uniforms">
+    <option value="Other">
+  </datalist>
+</body>
+
+</html>
